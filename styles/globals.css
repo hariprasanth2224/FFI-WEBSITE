@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  @apply m-0 p-0 box-border;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply font-opensans bg-white text-body-text;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-montserrat;
+}
+
+a {
+  @apply transition-colors duration-200;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-background-light;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary-navy rounded-full;
+  &:hover {
+    @apply bg-opacity-80;
+  }
+}
+
+/* Button animations */
+@layer components {
+  .btn-primary {
+    @apply px-8 py-3 bg-accent-gold text-white font-montserrat font-bold text-sm uppercase rounded-base transition-all duration-200 hover:shadow-lg hover:scale-105 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply px-8 py-3 border-2 border-primary-navy text-primary-navy font-montserrat font-bold text-sm uppercase rounded-base transition-all duration-200 hover:bg-primary-navy hover:text-white;
+  }
+
+  .btn-outline {
+    @apply px-8 py-3 border-2 border-accent-gold text-accent-gold font-montserrat font-bold text-sm uppercase rounded-base transition-all duration-200 hover:bg-accent-gold hover:text-white;
+  }
+
+  .section-container {
+    @apply max-w-6xl mx-auto px-4 md:px-8 lg:px-0;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-navy to-accent-gold bg-clip-text text-transparent;
+  }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.6s ease-out forwards;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.6s ease-out forwards;
+}
