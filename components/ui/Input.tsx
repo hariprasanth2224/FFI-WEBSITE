@@ -12,25 +12,24 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="w-full">
         {label && (
-          <label className="block text-sm font-montserrat font-semibold text-primary-navy mb-2">
+          <label className="mb-2 block font-montserrat text-sm font-semibold text-slate-300">
             {label}
           </label>
         )}
         <input
           ref={ref}
           className={classNames(
-            'w-full px-4 py-2 border rounded-base font-opensans text-body-text',
-            'focus:outline-none focus:ring-2 focus:ring-accent-gold transition-all duration-200',
+            'ffi-input w-full rounded-xl px-4 py-2.5 font-opensans',
             error
-              ? 'border-red-500 focus:ring-red-500'
-              : 'border-gray-300 hover:border-gray-400',
+              ? 'border-red-500/50 focus:ring-red-500/30'
+              : 'border-ffi-border hover:border-slate-500',
             className
           )}
           {...props}
         />
-        {error && <p className="text-red-500 text-xs mt-1">{error}</p>}
+        {error && <p className="mt-1 text-xs text-red-400">{error}</p>}
         {helperText && !error && (
-          <p className="text-gray-500 text-xs mt-1">{helperText}</p>
+          <p className="mt-1 text-xs text-slate-500">{helperText}</p>
         )}
       </div>
     )

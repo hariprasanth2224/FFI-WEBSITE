@@ -22,12 +22,16 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref
   ) => {
-    const baseStyles = 'font-montserrat font-bold uppercase rounded-base transition-all duration-200'
+    const baseStyles =
+      'font-montserrat font-bold rounded-full transition-all duration-200'
 
     const variantStyles = {
-      primary: 'bg-accent-gold text-white hover:shadow-lg hover:scale-105 active:scale-95',
-      secondary: 'bg-primary-navy text-white hover:bg-opacity-90 active:scale-95',
-      outline: 'border-2 border-accent-gold text-accent-gold hover:bg-accent-gold hover:text-white',
+      primary:
+        'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-glow hover:scale-105 hover:shadow-[0_0_32px_rgba(108,78,242,0.45)] active:scale-95',
+      secondary:
+        'border border-ffi-border bg-white/5 text-white hover:bg-white/10 hover:border-violet-500/40 active:scale-95',
+      outline:
+        'border border-ffi-purple/50 text-violet-300 hover:bg-ffi-purple/10 hover:text-white',
     }
 
     const sizeStyles = {
@@ -45,14 +49,14 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           variantStyles[variant],
           sizeStyles[size],
           fullWidth && 'w-full',
-          (disabled || loading) && 'opacity-50 cursor-not-allowed',
+          (disabled || loading) && 'cursor-not-allowed opacity-50',
           className
         )}
         {...props}
       >
         {loading ? (
           <span className="flex items-center justify-center gap-2">
-            <span className="animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full" />
+            <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
             Loading...
           </span>
         ) : (

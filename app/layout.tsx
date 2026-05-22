@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Montserrat, Open_Sans } from 'next/font/google'
+import { Inter, Montserrat, Open_Sans } from 'next/font/google'
 import '@/styles/globals.css'
 
 const montserrat = Montserrat({
@@ -12,6 +12,12 @@ const openSans = Open_Sans({
   subsets: ['latin'],
   variable: '--font-opensans',
   weight: ['400', '500', '600', '700'],
+})
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  weight: ['400', '500', '600', '700', '800'],
 })
 
 export const metadata: Metadata = {
@@ -57,11 +63,11 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
-        <meta name="theme-color" content="#1A2E5A" />
+        <meta name="theme-color" content="#050816" />
         <link rel="icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       </head>
-      <body className={`${montserrat.variable} ${openSans.variable}`}>
+      <body className={`${montserrat.variable} ${openSans.variable} ${inter.variable}`}>
         {children}
       </body>
     </html>
